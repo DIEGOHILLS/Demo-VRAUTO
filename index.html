@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" itemscope itemtype="https://schema.org/LocalBusiness">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="VR Auto Services - Expert panel beating, mechanical repairs, towing, and full vehicle maintenance in Nigel.">
+<title>VR Auto Services</title>
+<style>
+  * {margin:0;padding:0;box-sizing:border-box;}
+  body {font-family:'Arial',sans-serif;line-height:1.6;background:#fdfdfd;color:#333;scroll-behavior:smooth;transition:background 0.3s;}
+  a{text-decoration:none;color:inherit;}
+  .container{max-width:1200px;margin:0 auto;padding:0 20px;}
+
+  /*The Navbar */
+  .navbar{position:sticky;top:0;z-index:100;background:linear-gradient(135deg, #b4b4b4bd 0%, #bababa 100%);padding:1rem 0;box-shadow:0 2px 10px rgba(0,0,0,0.1);border-bottom:3px solid #ff00157a;transition:background 0.3s;}
+  .navbar.sticky{background:rgba(255,255,255,0.95);}
+  .navbar-content{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;}
+  .nav-links{display:flex;gap:1rem;list-style:none;}
+  .nav-links a{padding:0.8rem 1.5rem;font-weight:600;border-radius:8px;transition:all 0.3s;}
+  .nav-links a:hover{background:#000;color:#ff0000;transform:translateY(-2px);}
+
+  /* VR Logo */
+  .logo svg{width:220px;height:auto;}
+
+  /* Hero */
+  #hero{padding:6rem 0;text-align:center;background:#fefefe;}
+  #hero h1{font-size:2.8rem;color:#000;margin-bottom:1rem;}
+  #hero p{font-size:1.2rem;color:#000;margin-bottom:2rem;}
+  .hero-btn{display:inline-block;background:#000;color:#fff;padding:0.8rem 2rem;border-radius:8px;font-weight:bold;transition:0.3s;margin:0.5rem;}
+  .hero-btn:hover{background:#ff0000;}
+
+  /* Sections */
+  section{padding:4rem 0;opacity:0;transform:translateY(30px);transition:all 0.8s ease;}
+  section.visible{opacity:1;transform:translateY(0);}
+  .section-title{text-align:center;font-size:2rem;margin-bottom:2rem;color:#1a1a1a;position:relative;}
+  .section-title::after{content:'';display:block;width:80px;height:3px;background:#e63946;margin:1rem auto;border-radius:2px;}
+
+  /* About */
+  #about .about-content{max-width:800px;margin:0 auto;text-align:center;font-size:1.1rem;line-height:1.8;color:#000;}
+
+  /* Services */
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;margin-top:2rem;}
+  .service-card{background:#fff;padding:2rem;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,0.1);text-align:center;transition:transform 0.3s,box-shadow 0.3s;position:relative;overflow:hidden;}
+  .service-card::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:3px;background:linear-gradient(90deg,#ff0000,hsl(0, 100%, 50%));transition:left 0.3s;}
+  .service-card:hover::before{left:0;}
+  .service-card:hover{transform:translateY(-10px);box-shadow:0 20px 30px rgb(0, 0, 0);}
+  .service-icon{font-size:3rem;margin-bottom:1rem;color:#90363e;}
+  .service-card h3{margin-bottom:1rem;font-size:1.3rem;color:#1a1a1a;}
+  .service-card p{color:#666;line-height:1.6;}
+
+  /* Contact */
+  #contact .contact-content{text-align:center;max-width:600px;margin:0 auto;}
+  .phone-number,.book-btn{display:inline-block;margin:1rem 0;padding:1rem 2rem;border-radius:10px;font-size:1.2rem;font-weight:bold;transition:all 0.3s;}
+  .phone-number{border:2px solid #000;color:#333;}
+  .phone-number:hover{background:#25d366;color:#fff;transform:scale(1.05);}
+  .book-btn{background:#e63946;color:#fff;border:none;cursor:pointer;}
+  .book-btn:hover{background:#000;}
+
+  /* WhatsApp Float */
+  .whatsapp-float{position:fixed;width:60px;height:60px;bottom:40px;right:40px;background:#25d366;color:white;border-radius:50px;font-size:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.3);z-index:1000;transition:all 0.3s;animation:pulse 2s infinite;text-decoration:none;}
+  .whatsapp-float:hover{background:#128c7e;transform:scale(1.1);animation:none;}
+  .whatsapp-tooltip{position:absolute;right:70px;top:50%;transform:translateY(-50%);background:#fff;color:#000;padding:8px 16px;border-radius:20px;font-size:14px;font-weight:500;white-space:nowrap;opacity:0;visibility:hidden;transition:all 0.3s;box-shadow:0 4px 15px rgba(0,0,0,0.15);}
+  .whatsapp-tooltip::after{content:'';position:absolute;top:50%;left:100%;transform:translateY(-50%);border:8px solid transparent;border-left-color:#9e9e9e;}
+  .whatsapp-float:hover .whatsapp-tooltip{opacity:1;visibility:visible;transform:translateY(-50%) translateX(-10px);}
+
+  /* Footer */
+  footer{text-align:center;padding:2rem 0;background:#1a1a1a;color:#fff;}
+
+  /* Animations */
+  @keyframes pulse{0%{transform:scale(1);box-shadow:0 4px 20px rgba(37,211,102,0.3);}50%{transform:scale(1.05);box-shadow:0 4px 25px rgba(37,211,102,0.5);}100%{transform:scale(1);box-shadow:0 4px 20px rgba(37,211,102,0.3);}}
+
+  /* Responsiveness */
+  @media(max-width:768px){.navbar-content{flex-direction:column;gap:1rem;}.nav-links{flex-wrap:wrap;justify-content:center;}.services-grid{grid-template-columns:1fr;}.whatsapp-float{width:55px;height:55px;font-size:25px;bottom:30px;right:30px;}}
+  @media(max-width:480px){.container{padding:0 15px;}.section-title{font-size:1.8rem;}.hero-btn{padding:0.6rem 1.5rem;font-size:1rem;}}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-content">
+    <a href="#hero" class="logo" aria-label="VR Auto Services Home">
+      <svg viewBox="0 0 700 120" xmlns="http://www.w3.org/2000/svg" role="img">
+        <circle cx="60" cy="60" r="45" fill="#1a1a1a" stroke="#e63946" stroke-width="2"/>
+        <circle cx="60" cy="60" r="38" fill="none" stroke="#fff" stroke-width="1"/>
+        <text x="60" y="70" text-anchor="middle" font-family="Arial Black, Arial" font-size="26" font-weight="bold" fill="#e63946">VR</text>
+        <text x="130" y="45" font-family="Arial Black, Arial" font-size="32" font-weight="bold" fill="#e63946">AUTO SERVICES</text>
+        <text x="130" y="65" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#666">SPECIALIZING IN VEHICLES & MAINTENANCE</text>
+        <text x="130" y="85" font-family="Arial Black, Arial" font-size="16" font-weight="bold" fill="#1a1a1a">076 771 1591</text>
+      </svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="container">
+    <h1>VR Auto Services</h1>
+    <p>Expert panel beating, mechanical repairs, towing, and full vehicle maintenance.</p>
+    <a href="https://mail.google.com/mail/?view=cm&to=vrautoserv@gmail.com" target="_blank" class="hero-btn">Book Now</a>
+    <a href="https://wa.me/27767711591" target="_blank" class="hero-btn">WhatsApp Us</a>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About Us</h2>
+    <div class="about-content">
+      <p>VR Auto Services in Nigel specializes in panel beating, mechanical repairs, towing, and full vehicle maintenance. Our team ensures your vehicle looks and drives like new. From minor touch-ups to major repairs, we provide reliable, professional solutions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+  <div class="container">
+    <h2 class="section-title">Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card"><span class="service-icon">🔧</span><h3>Mechanical Repairs</h3><p>Expert diagnostic and repair services for all vehicle types.</p></div>
+      <div class="service-card"><span class="service-icon">🔨</span><h3>Panel Beating</h3><p>Professional bodywork and accident damage repair.</p></div>
+      <div class="service-card"><span class="service-icon">🚗</span><h3>Towing Services</h3><p>24/7 emergency towing and roadside assistance.</p></div>
+      <div class="service-card"><span class="service-icon">⚙️</span><h3>Vehicle Maintenance</h3><p>Comprehensive maintenance to keep your vehicle running smoothly.</p></div>
+      <div class="service-card"><span class="service-icon">🔍</span><h3>Diagnostics</h3><p>Advanced computer diagnostics to identify issues quickly and accurately.</p></div>
+      <div class="service-card"><span class="service-icon">🛠️</span><h3>Custom Solutions</h3><p>Tailored automotive solutions for unique needs, modifications, and specialized repairs.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-content">
+      <p>Call or book your service today with VR Auto Services.</p>
+      <a href="https://wa.me/27767711591" target="_blank" class="phone-number">076 771 1591</a>
+      <a href="https://wa.me/27788861497" target="_blank" class="phone-number">078 886 1497</a>
+      <a href="https://mail.google.com/mail/?view=cm&to=vrautoserv@gmail.com" target="_blank" class="book-btn">Book Now</a>
+      <div class="contact-info">
+        <p><strong>Location:</strong> Nigel, Gauteng</p>
+        <p><strong>Specializing in:</strong> Panel Beating • Mechanical Repairs • Towing • Maintenance</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">&copy; VR Auto Services. All rights reserved.</div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<a href="https://wa.me/27767711591" class="whatsapp-float" target="_blank" aria-label="Contact us on WhatsApp">
+  <div class="whatsapp-tooltip">Let's chat</div>📱
+</a>
+
+<script>
+  // Smooth scrolling
+  document.querySelectorAll('.nav-links a').forEach(link=>{
+    link.addEventListener('click', e=>{
+      e.preventDefault();
+      document.querySelector(link.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  // Fade-in sections on scroll
+  const sections=document.querySelectorAll('section');
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('visible');}
+    });
+  }, {threshold:0.2});
+  sections.forEach(section=>observer.observe(section));
+
+  // Navbar sticky effect on scroll
+  window.addEventListener('scroll',()=> {
+    const navbar=document.querySelector('.navbar');
+    if(window.scrollY>50){navbar.classList.add('sticky');} 
+    else {navbar.classList.remove('sticky');}
+  });
+</script>
+
+</body>
+</html>
